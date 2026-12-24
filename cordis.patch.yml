@@ -10,7 +10,7 @@
     # recursing through this ancestor gate. The group itself prepares the
     # Starter's dependency resolution before it imports its children.
     - id: mnemon-bundle
-      name: dsh-mnemon/bundle
+      name: '@devos-dsh/dsh-mnemon/bundle'
       group: true
       disabled: !!js >-
         (() => {
@@ -30,7 +30,7 @@
       config:
         - id: mnemon
           # Core/Host and default settings. Sources own their independent Entries.
-          name: dsh-mnemon
+          name: '@devos-dsh/dsh-mnemon'
           config:
             routingGuidance: true
             lifecycleEnabled: true

@@ -32,7 +32,7 @@ const required = [...executables, ...locales, ...details, 'package.json', 'cordi
   .filter(([name]) => name !== './package.json' && name !== localeExport)
   .flatMap(([, value]) => [value.default.slice(2), value.types.slice(2)])]
 
-const allowedRootFiles = new Set(['package.json', 'cordis.patch.yml', 'LICENSE', 'README.md', 'README.zh-CN.md', 'SECURITY.md', 'THIRD_PARTY_NOTICES.md'])
+const allowedRootFiles = new Set(['package.json', 'cordis.patch.yml', 'LICENSE', 'README.md', 'README.en.md', 'README.zh-CN.md', 'SECURITY.md', 'THIRD_PARTY_NOTICES.md'])
 const missing = required.filter(path => !paths.includes(path))
 const unexpected = paths.filter(path => !allowedRootFiles.has(path) && path !== icon && !iconDirectoryReadmes.includes(path) && !executables.includes(path) && !locales.includes(path) && !details.includes(path) && !(/^lib\/.+\.(?:js|d\.ts)$/.test(path)))
 const clientBundle = readFileSync(new URL('../lib/client.js', import.meta.url), 'utf8')
@@ -41,7 +41,7 @@ const hostLeaks = [
   'https://registry.npmjs.org', 'dsh-mnemon-update-backup-', 'unsupported Source assistance operation',
   'login/device/code', 'login/oauth/access_token', 'api.github.com', 'Ov23liq4i7n8UsylGRfb',
 ].filter(pattern => clientBundle.includes(pattern))
-const readmeFiles = ['README.md', 'README.zh-CN.md']
+const readmeFiles = ['README.md', 'README.en.md', 'README.zh-CN.md']
 const relativeReadmeImages = readmeFiles.flatMap((path) => {
   const source = readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
   const markdownImages = [...source.matchAll(/!\[[^\]]*\]\(([^)\s]+)(?:\s+['"][^)]*['"])?\)/g)]

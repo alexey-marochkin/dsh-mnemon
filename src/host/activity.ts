@@ -1,7 +1,7 @@
 import { SessionEventCursor } from './session-events.ts'
 import type { HostSession, HostSessionEvent } from "./dsh.ts"
 import { memoryTool, type TurnMemoryActivity, type TurnMemoryActivitySnapshot } from "./protocol.ts"
-import { parseMnemonActivityMeta } from './activity-presentation.ts'
+import { isSkippedMemorySpaceActivityMeta, parseMnemonActivityMeta } from './activity-presentation.ts'
 
 export type { TurnMemoryActivity, TurnMemoryActivitySnapshot } from "./protocol.ts"
 
@@ -119,6 +119,7 @@ export class TurnActivityProjection {
   }
 
   private recordSettled(turn: number, callId: string, name: string, failed: boolean, meta: unknown): void {
+    if (!failed && isSkippedMemorySpaceActivityMeta(meta)) return
     let activity = this.byTurn.get(turn)
     if (activity === undefined) {
       activity = emptyActivity(turn)

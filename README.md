@@ -1,100 +1,107 @@
 <h1 align="center">dsh-mnemon</h1>
 
-<p align="center"><strong>English</strong> · <a href="https://github.com/omdsh-dev/dsh-mnemon/blob/main/README.zh-CN.md">简体中文</a></p>
+> **Русскоязычный форк DevOS**: это русскоязычный форк `alexey-marochkin/dsh-mnemon` (пакет `@devos-dsh/dsh-mnemon` в npm). Русская документация находится в каталоге `docs/ru/` — см. [Документация на русском](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/docs/ru/README.md). Оригинальный английский README сохранён в [README.en.md](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/README.en.md). В этом форке исправлена ошибка хода «Source Route is not offered by the current View» при вызове `mnemon_recall`/`mnemon_related` без активных Memory Spaces.
+
+<p align="center"><strong>Русский</strong> · <a href="https://github.com/alexey-marochkin/dsh-mnemon/blob/main/README.en.md">English</a> · <a href="https://github.com/alexey-marochkin/dsh-mnemon/blob/main/README.zh-CN.md">简体中文</a></p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/dsh-mnemon"><img alt="npm version" src="https://img.shields.io/npm/v/dsh-mnemon?label=npm" /></a>
-  <a href="https://www.npmjs.com/package/dsh-mnemon"><img alt="npm downloads" src="https://img.shields.io/npm/dt/dsh-mnemon?label=downloads%20total" /></a>
-  <a href="https://github.com/omdsh-dev/dsh-mnemon/releases/latest"><img alt="GitHub release" src="https://img.shields.io/github/v/release/omdsh-dev/dsh-mnemon" /></a>
-  <a href="https://github.com/omdsh-dev/dsh-mnemon"><img alt="GitHub stars" src="https://img.shields.io/github/stars/omdsh-dev/dsh-mnemon" /></a>
-  <a href="https://github.com/omdsh-dev/dsh-mnemon/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg" /></a>
+  <a href="https://www.npmjs.com/package/@devos-dsh/dsh-mnemon"><img alt="Версия в npm" src="https://img.shields.io/npm/v/@devos-dsh/dsh-mnemon?label=npm" /></a>
+  <a href="https://www.npmjs.com/package/@devos-dsh/dsh-mnemon"><img alt="Скачивания в npm" src="https://img.shields.io/npm/dt/@devos-dsh/dsh-mnemon?label=downloads%20total" /></a>
+  <a href="https://github.com/alexey-marochkin/dsh-mnemon/releases/latest"><img alt="Релиз GitHub" src="https://img.shields.io/github/v/release/alexey-marochkin/dsh-mnemon" /></a>
+  <a href="https://github.com/alexey-marochkin/dsh-mnemon"><img alt="Звёзды GitHub" src="https://img.shields.io/github/stars/omdsh-dev/dsh-mnemon" /></a>
+  <a href="https://github.com/alexey-marochkin/dsh-mnemon/blob/main/LICENSE"><img alt="Лицензия: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg" /></a>
   <a href="https://dshfind.com/en/plugins/omdsh-dev/dsh-mnemon?ref=badge"><img alt="dshfind" src="https://dshfind.com/api/badge/omdsh-dev/dsh-mnemon?lang=en" /></a>
-  <a href="https://dshfind.com/en/plugins/omdsh-dev/dsh-mnemon?ref=badge"><img alt="dshfind downloads" src="https://dshfind.com/api/badge/omdsh-dev/dsh-mnemon?metric=downloads&amp;lang=en" /></a>
+  <a href="https://dshfind.com/en/plugins/omdsh-dev/dsh-mnemon?ref=badge"><img alt="Скачивания dshfind" src="https://dshfind.com/api/badge/omdsh-dev/dsh-mnemon?metric=downloads&amp;lang=en" /></a>
 </p>
 
-<p align="center"><strong>Composable, view-based context for DeepSeek Harness.</strong></p>
-<p align="center">Pluggable sources and strategies, with layered memory and self-evolving skills out of the box.</p>
+<p align="center"><strong>Компонуемый контекст на основе представлений (view-based) для DeepSeek Harness.</strong></p>
+<p align="center">Подключаемые источники и стратегии, с многоуровневой памятью и самоэволюционирующими навыками из коробки.</p>
 
 <p align="center">
-  <a href="https://github.com/omdsh-dev/dsh-mnemon/blob/main/docs/en/guides/ui-guide.md#in-a-conversation">
-    <img src="https://raw.githubusercontent.com/omdsh-dev/dsh-mnemon/main/docs/assets/webui/en/recall.gif" alt="A question answered from working memory and Project Documents; the expanded turn memory bar opens the document it read in Project Documents" width="880" />
+  <a href="https://github.com/alexey-marochkin/dsh-mnemon/blob/main/docs/ru/guides/ui-guide.md">
+    <img src="https://raw.githubusercontent.com/omdsh-dev/dsh-mnemon/main/docs/assets/webui/en/recall.gif" alt="Вопрос, на который ответили из рабочей памяти и Документов проекта; развёрнутая полоса памяти хода открывает прочитанный документ в Документах проекта" width="880" />
   </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/omdsh-dev/dsh-mnemon/blob/main/docs/en/guides/installation.md"><strong>Install and start</strong></a> ·
-  <a href="https://github.com/omdsh-dev/dsh-mnemon/blob/main/docs/assets/webui/README.md">Watch the demo</a> ·
-  <a href="https://github.com/omdsh-dev/dsh-mnemon/blob/main/docs/en/README.md">Documentation</a> ·
-  <a href="https://github.com/omdsh-dev/dsh-mnemon/blob/main/docs/en/development/extensions.md">Build a plugin</a>
+  <a href="https://github.com/alexey-marochkin/dsh-mnemon/blob/main/docs/ru/guides/installation.md"><strong>Установка и запуск</strong></a> ·
+  <a href="https://github.com/alexey-marochkin/dsh-mnemon/blob/main/docs/assets/webui/README.md">Смотреть демо</a> ·
+  <a href="https://github.com/alexey-marochkin/dsh-mnemon/blob/main/docs/ru/README.md">Документация</a> ·
+  <a href="https://github.com/alexey-marochkin/dsh-mnemon/blob/main/docs/ru/development/extensions.md">Создать плагин</a>
 </p>
 
-## Why dsh-mnemon
+<a id="why-dsh-mnemon"></a>
+## Почему dsh-mnemon
 
-An Agent that starts every session from scratch keeps asking what it was already told. Putting everything into one memory store is no better: it either floods each turn or misses what matters. dsh-mnemon gives DeepSeek Harness memory that is layered, visible and composable, and skills that improve with use.
+Агент, который начинает каждую сессию с чистого листа, снова и снова спрашивает то, что ему уже говорили. Складывать всё в одно хранилище памяти — не лучше: оно либо заливает каждый ход лишним, либо пропускает важное. dsh-mnemon даёт DeepSeek Harness память, которая многоуровневая, видимая и компонуемая, а также навыки, которые улучшаются по мере использования.
 
-- **The right memory for each turn.** Preferences and working facts stay in context. Project documents and long-term evidence are searched only when a question needs them.
-- **You can see what a turn used.** Under each reply, the turn memory bar lists the documents and memories the turn read and wrote, and one click opens each in the Memory System. The Memory System shows everything that is stored and lets you edit it.
-- **Save to memory in one click.** When a conversation turns up a fact worth keeping, the brain mark under the reply hands it to a task Agent, which removes duplicates, distils it and writes it to the right Memory Space, or saves it where you choose: working memory, your profile or a Memory Space. The receipt says where it went.
-- **Skills that improve with use.** Skills keeps every DSH skill in one place. It can review your real conversations, draft a better `SKILL.md` and backtest it before you adopt it, and it installs more skills from skills.sh, GitHub and sites that publish Agent Skills.
-- **Compose it on the Plugins page.** Choose a main strategy and optional enhancements, and switch them without moving any data. Every component has its own page for its settings.
-- **Keep data where you want it.** Local by default with Mnemon Native, or one of eight third-party Providers. Storage can be global, per workspace, centralized or in a directory you choose, with ZIP backup.
-- **Extend it.** Sources and Strategies are ordinary DSH plugins built on public SDKs. An installed component gets the same pages and switches as the shipped ones.
+- **Правильная память для каждого хода.** Предпочтения и рабочие факты остаются в контексте. Документы проекта и долгосрочные свидетельства ищутся только тогда, когда вопрос в них нуждается.
+- **Вы видите, что использовал ход.** Под каждым ответом полоса памяти хода перечисляет документы и воспоминания, которые ход прочитал и записал, и одно нажатие открывает каждый из них в Системе памяти. Система памяти показывает всё, что хранится, и позволяет редактировать это.
+- **Сохранение в память в один клик.** Когда в диалоге всплывает факт, который стоит сохранить, значок мозга под ответом передаёт его Агенту задач: он удаляет дубликаты, дистиллирует факт и записывает его в нужное Пространство памяти или сохраняет туда, куда вы выберете: в рабочую память, ваш профиль или Пространство памяти. Квитанция сообщает, куда он попал.
+- **Навыки, которые улучшаются по мере использования.** Навыки (Skills) держат каждый навык DSH в одном месте. Модуль может анализировать ваши реальные диалоги, составлять улучшенный `SKILL.md` и проводить его бэктест до того, как вы его примете, а также устанавливать дополнительные навыки с skills.sh, GitHub и сайтов, публикующих Agent Skills.
+- **Собирайте на странице «Плагины».** Выбирайте основную стратегию и необязательные расширения и переключайте их без перемещения каких-либо данных. У каждого компонента есть собственная страница для его настроек.
+- **Держите данные там, где хотите вы.** По умолчанию локально с Mnemon Native или у одного из восьми сторонних Провайдеров. Хранение может быть глобальным, по рабочим областям, централизованным или в каталоге, который вы выберете, с резервным копированием в ZIP.
+- **Расширяйте его.** Источники (Sources) и Стратегии (Strategies) — это обычные плагины DSH, построенные на публичных SDK. Установленный компонент получает те же страницы и переключатели, что и поставляемые в комплекте.
 
-## See it in action
+<a id="see-it-in-action"></a>
+## Посмотрите в действии
 
-These recordings come from a real WebUI with the live DeepSeek model answering, on a seeded, fictional project, Lumen. Waits for the model play faster, marked in the lower right corner.
+Эти записи сделаны в реальном WebUI с живой моделью DeepSeek, отвечающей на заданном вымышленном проекте Lumen. Ожидания ответа модели воспроизводятся с ускорением, что отмечено в правом нижнем углу.
 
-**Save a new fact to memory.** A reply reports a new measurement. Select the brain mark under it, cut the candidate down to the sentence worth keeping and send it to the task Agent; the receipt names the Memory Space it went to and opens it in one click.
+**Сохраните новый факт в память.** Ответ сообщает новый результат измерения. Выберите значок мозга под ним, сократите кандидата до фразы, которую стоит сохранить, и отправьте Агенту задач; квитанция называет Пространство памяти, куда тот попал, и открывает его в один клик.
 
 <p align="center">
-  <a href="https://github.com/omdsh-dev/dsh-mnemon/blob/main/docs/en/guides/ui-guide.md#save-to-memory"><img src="https://raw.githubusercontent.com/omdsh-dev/dsh-mnemon/main/docs/assets/webui/en/save.gif" alt="Save to memory: edit the candidate, look at where it can go and keep Let the Agent decide, send it to the task Agent, then view the new memory from the Saved receipt" width="880" /></a>
+  <a href="https://github.com/alexey-marochkin/dsh-mnemon/blob/main/docs/ru/guides/ui-guide.md"><img src="https://raw.githubusercontent.com/omdsh-dev/dsh-mnemon/main/docs/assets/webui/en/save.gif" alt="Сохранить в память: отредактировать кандидата, посмотреть возможные места и оставить «Пусть Агент решит», отправить Агенту задач, затем посмотреть новое воспоминание из квитанции «Сохранено»" width="880" /></a>
 </p>
 
-**See all memory in one place.** Status, runtime memory, Project Documents and Memory Spaces live in the Memory System. The graph links memories through the entities they mention, and Ask Agent answers with the memories it cites, by content.
+**Увидьте всю память в одном месте.** Статус, память выполнения, Документы проекта и Пространства памяти живут в Системе памяти. Граф связывает воспоминания через сущности, которые в них упоминаются, а «Спросить Агента» отвечает с воспоминаниями, которые он цитирует, по содержимому.
 
 <p align="center">
-  <a href="https://github.com/omdsh-dev/dsh-mnemon/blob/main/docs/en/guides/ui-guide.md#the-memory-system"><img src="https://raw.githubusercontent.com/omdsh-dev/dsh-mnemon/main/docs/assets/webui/en/memory.gif" alt="The Memory System: status, runtime memory, a document, the Memory Spaces graph, then an Agent answer with citations" width="880" /></a>
+  <a href="https://github.com/alexey-marochkin/dsh-mnemon/blob/main/docs/ru/guides/ui-guide.md"><img src="https://raw.githubusercontent.com/omdsh-dev/dsh-mnemon/main/docs/assets/webui/en/memory.gif" alt="Система памяти: статус, память выполнения, документ, граф Пространств памяти, затем ответ Агента с цитированием" width="880" /></a>
 </p>
 
-**Compose memory on the Plugins page.** One main strategy, its memory sources and optional enhancements, each switch applying at once. Every component has its own page, and storage, backup and interface settings live here too.
+**Компонуйте память на странице «Плагины».** Одна основная стратегия, её источники памяти и необязательные расширения, каждый переключатель применяется сразу. У каждого компонента есть собственная страница, и настройки хранения, резервного копирования и интерфейса тоже живут здесь.
 
 <p align="center">
-  <a href="https://github.com/omdsh-dev/dsh-mnemon/blob/main/docs/en/guides/ui-guide.md#on-the-plugins-page"><img src="https://raw.githubusercontent.com/omdsh-dev/dsh-mnemon/main/docs/assets/webui/en/plugins.gif" alt="DSH's Plugins page, then dsh-mnemon's page: memory composition, the main strategy menu, the Layered strategy's and Memory Spaces' pages, then storage and interface" width="880" /></a>
+  <a href="https://github.com/alexey-marochkin/dsh-mnemon/blob/main/docs/ru/guides/ui-guide.md"><img src="https://raw.githubusercontent.com/omdsh-dev/dsh-mnemon/main/docs/assets/webui/en/plugins.gif" alt="Страница «Плагины» DSH, затем страница dsh-mnemon: состав памяти, меню основной стратегии, страницы Многоуровневой стратегии и Пространств памяти, затем хранение и интерфейс" width="880" /></a>
 </p>
 
-Every step is explained in the [UI guide](https://github.com/omdsh-dev/dsh-mnemon/blob/main/docs/en/guides/ui-guide.md); all screens and recordings are listed in the [WebUI media gallery](https://github.com/omdsh-dev/dsh-mnemon/blob/main/docs/assets/webui/README.md).
+Каждый шаг объяснён в [руководстве по интерфейсу](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/docs/ru/guides/ui-guide.md); все экраны и записи перечислены в [галерее медиаматериалов WebUI](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/docs/assets/webui/README.md).
 
-## Three kinds of memory
+<a id="three-kinds-of-memory"></a>
+## Три вида памяти
 
-| Memory | Keep here | How it reaches the Agent |
+| Память | Что хранить здесь | Как она доходит до Агента |
 |---|---|---|
-| **Runtime memory** | Preferences, working agreements, facts needed on the next turn | Injected every turn as compact USER.md and MEMORY.md |
-| **Project Documents** | Designs, investigations, procedures and handoffs | Searched first, then read when relevant |
-| **Memory Spaces** | Durable facts, decisions, entities and their relationships | Recalled on demand from the enabled Providers |
+| **Память выполнения** (Runtime memory) | Предпочтения, рабочие договорённости, факты, нужные на следующем ходу | Подставляется на каждом ходу в виде компактных USER.md и MEMORY.md |
+| **Документы проекта** | Проектирование, исследования, процедуры и передачи дел | Сначала поиск, затем чтение, когда релевантно |
+| **Пространства памяти** | Долговременные факты, решения, сущности и их взаимосвязи | Извлекаются по запросу из включённых Провайдеров |
 
-The default **Layered strategy** keeps runtime memory resident and reads the other two on demand. The **General strategy** offers every available source within one budget and lets the model decide how to use each. A **memory space** is one named, Provider-backed scope for long-term evidence; the Chinese product term is 记忆空间.
+Многоуровневая стратегия (**Layered strategy**) по умолчанию держит память выполнения постоянно в контексте, а остальные два вида читает по запросу. Общая стратегия (**General strategy**) предлагает каждый доступный источник в рамках одного бюджета и позволяет модели решить, как использовать каждый из них. **Пространство памяти** — это один именованный охват долгосрочных свидетельств, обслуживаемый Провайдером; китайский продуктовый термин — 记忆空间.
 
-## Skills that improve with use
+<a id="skills-that-improve-with-use"></a>
+## Навыки, которые улучшаются по мере использования
 
-**Skills** is an experimental component for the `SKILL.md` skills DSH loads from your project and your home folder. Its page sits in the Memory System, or in the sidebar on its own.
+**Навыки** (**Skills**) — это экспериментальный компонент для навыков `SKILL.md`, которые DSH загружает из вашего проекта и вашей домашней папки. Его страница находится в Системе памяти или отдельно в боковой панели.
 
-| A turn's review suggests an improvement | You adopt it after a backtest |
+| Обзор хода предлагает улучшение | Вы принимаете его после бэктеста |
 |---|---|
-| [![The Turn skills line under a reply: release-notes, suggested 1](https://raw.githubusercontent.com/omdsh-dev/dsh-mnemon/main/docs/assets/skills/en/chat-skills.jpg)](https://github.com/omdsh-dev/dsh-mnemon/blob/main/docs/en/guides/skills.md#in-a-conversation) | [![A draft of release-notes with its backtest, Current 40 → Draft 93 +53, and the diff](https://raw.githubusercontent.com/omdsh-dev/dsh-mnemon/main/docs/assets/skills/en/skills-draft.jpg)](https://github.com/omdsh-dev/dsh-mnemon/blob/main/docs/en/guides/skills.md#evolution) |
+| [![Строка навыков хода под ответом: release-notes, предложено 1](https://raw.githubusercontent.com/omdsh-dev/dsh-mnemon/main/docs/assets/skills/en/chat-skills.jpg)](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/docs/ru/guides/skills.md) | [![Черновик release-notes с его бэктестом «Текущий 40 → Черновик 93 +53» и diff](https://raw.githubusercontent.com/omdsh-dev/dsh-mnemon/main/docs/assets/skills/en/skills-draft.jpg)](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/docs/ru/guides/skills.md) |
 
-- **Manage.** Switch a skill off for the model or the `/` menu, use it in the conversation in one click, edit it, and go back to any earlier version.
-- **Evolve.** With self-evolution on, finished conversations are reviewed in the background for corrections, "from now on" instructions, failed tools and reusable procedures. A suggestion cites the steps it rests on; a task Agent drafts the new `SKILL.md`, which is backtested against the current version before you adopt it. Manual **Adopt** remains the default; opt-in automatic adoption can process new idle-review suggestions after complete, non-regressing backtests.
-- **Test.** Each skill has its own cases, from reviews, from recorded conversations or written by hand, and a backtest scores any version on them.
-- **Install.** The market searches skills.sh's open index and reads any GitHub repository, any site publishing an Agent Skills discovery index, and curated catalogs; every install is previewed, with security reviews where they exist.
-- **In the conversation.** A line under each turn names the skills it used and what its review suggested, each one click from its page.
+- **Управляйте.** Отключайте навык для модели или меню `/`, используйте его в диалоге в один клик, редактируйте его и возвращайтесь к любой более ранней версии.
+- **Развивайте.** Когда включена самоэволюция, завершённые диалоги проверяются в фоновом режиме на предмет исправлений, инструкций «с этого момента», сбоев инструментов и переиспользуемых процедур. Предложение цитирует шаги, на которые оно опирается; Агент задач составляет новый `SKILL.md`, который проходит бэктест против текущей версии до того, как вы его примете. По умолчанию остаётся ручное **Принять** (**Adopt**); включённое по выбору автоматическое принятие может обрабатывать новые предложения проверок в простое после полных, не ухудшающих показателей бэктестов.
+- **Тестируйте.** У каждого навыка есть собственные кейсы — из обзоров, из записанных диалогов или написанные вручную, — и бэктест оценивает любую версию по ним.
+- **Устанавливайте.** Маркет ищет по открытому индексу skills.sh и читает любой репозиторий GitHub, любой сайт, публикующий индекс обнаружения Agent Skills, и тематические каталоги; каждая установка предварительно просматривается, с обзорами безопасности там, где они существуют.
+- **В диалоге.** Строка под каждым ходом называет использованные им навыки и то, что предложил его обзор, — каждый в один клик от своей страницы.
 
-Self-evolution stays off until you turn it on under **Plugins → DSH Mnemon → Skills**. The [Skills guide](https://github.com/omdsh-dev/dsh-mnemon/blob/main/docs/en/guides/skills.md) walks through every screen.
+Самоэволюция остаётся выключенной, пока вы не включите её в **Плагины → DSH Mnemon → Навыки** (**Plugins → DSH Mnemon → Skills**). [Руководство по навыкам](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/docs/ru/guides/skills.md) проведёт по каждому экрану.
 
-## Quick start
+<a id="quick-start"></a>
+## Быстрый старт
 
-DSH loads the bundled `cordis.patch.yml` automatically. Do not copy its `insert` block into your profile: duplicate Mnemon entries prevent Settings from saving. See [manual-installation recovery](docs/en/guides/installation.md#settings-cannot-save-after-manual-installation) if you already copied it.
+Устанавливать нужно наш пакет форка `@devos-dsh/dsh-mnemon` из npm: в него включены русская документация и исправление ошибки «Source Route is not offered by the current View» при отсутствии активных Пространств памяти. Официальные дочерние компоненты `dsh-mnemon-source-*` и `dsh-mnemon-strategy-*` ставятся вместе с ним автоматически. DSH автоматически загружает входящий в комплект `cordis.patch.yml`. Не копируйте его блок `insert` в свой профиль: дубликаты записей Mnemon не дают сохранять настройки. См. [восстановление после ручной установки](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/docs/ru/guides/installation.md), если вы уже скопировали его.
 
-New to DSH? [Install and start](https://github.com/omdsh-dev/dsh-mnemon/blob/main/docs/en/guides/installation.md) walks from an empty machine to your first memory, with a screenshot for every step. The short version, with [Node.js](https://nodejs.org/) 22.19 or later:
+Впервые в DSH? Раздел [Установка и запуск](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/docs/ru/guides/installation.md) ведёт от пустой машины до вашей первой памяти со скриншотом для каждого шага. Короткая версия — с [Node.js](https://nodejs.org/) 22.19 или новее:
 
 ```sh
 npm install --global pnpm
@@ -102,64 +109,69 @@ npx @deepseek-ai/dsh web
 ```
 
 <p align="center">
-  <a href="https://github.com/omdsh-dev/dsh-mnemon/blob/main/docs/en/guides/installation.md"><img src="https://raw.githubusercontent.com/omdsh-dev/dsh-mnemon/main/docs/assets/install/en/install.gif" alt="On the Plugins page: Add plugin, type dsh-mnemon, Install, Enable now; the Memory System appears in the sidebar" width="880" /></a>
+  <a href="https://github.com/alexey-marochkin/dsh-mnemon/blob/main/docs/ru/guides/installation.md"><img src="https://raw.githubusercontent.com/omdsh-dev/dsh-mnemon/main/docs/assets/install/en/install.gif" alt="На странице «Плагины»: Добавить плагин, ввести dsh-mnemon, Установить, Включить сейчас; Система памяти появляется в боковой панели" width="880" /></a>
 </p>
 
-1. In the page that opens, click **Plugins → Add plugin**, type `dsh-mnemon`, click **Install**, then **Enable now**.
-2. Open **Memory System** in the sidebar. **Status** shows each memory component and Provider.
-3. Tell a conversation something to remember. The turn memory bar under the reply lists what the turn read and wrote, and the brain mark saves a reply to memory.
-4. For Memory Spaces, install the Mnemon CLI for Mnemon Native with `npm install --global @mnemon-dev/mnemon`, or enable another Provider on the Memory Spaces page.
-5. Choose the main strategy and enhancements under **Plugins → DSH Mnemon**.
+1. На открывшейся странице нажмите **Плагины → Добавить плагин** (**Plugins → Add plugin**), введите `@devos-dsh/dsh-mnemon`, нажмите **Установить** (**Install**), затем **Включить сейчас** (**Enable now**).
+2. Откройте **Систему памяти** (**Memory System**) в боковой панели. На вкладке **Статус** (**Status**) показан каждый компонент памяти и Провайдер.
+3. Скажите в диалоге что-нибудь, что стоит запомнить. Полоса памяти хода под ответом перечисляет то, что ход прочитал и записал, а значок мозга сохраняет ответ в память.
+4. Для Пространств памяти установите Mnemon CLI для Mnemon Native с помощью `npm install --global @mnemon-dev/mnemon` или включите другой Провайдер на странице Пространств памяти.
+5. Выберите основную стратегию и расширения в разделе **Плагины → DSH Mnemon**.
 
-dsh-mnemon supports published DSH `0.2.2-rc.1` and retains support for the `0.2.1` RC line and `0.2.0-rc.2`. RC1 requires Node.js >=24.9.0; older Hosts follow their own Node.js requirements. The same package serves the desktop app's Plugins page, `dsh plugin --profile web add dsh-mnemon` on the command line, and Headless with `dsh plugin --profile headless add dsh-mnemon`; older hosts keep the release [compatibility and upgrades](https://github.com/omdsh-dev/dsh-mnemon/blob/main/docs/en/reference/compatibility.md) names for them. [Getting started](https://github.com/omdsh-dev/dsh-mnemon/blob/main/docs/en/guides/getting-started.md) continues from here, and [compatibility and upgrades](https://github.com/omdsh-dev/dsh-mnemon/blob/main/docs/en/reference/compatibility.md) covers existing installations.
+dsh-mnemon поддерживает опубликованный DSH `0.2.2-rc.1` и сохраняет поддержку линейки RC `0.2.1` и `0.2.0-rc.2`. Для RC1 требуется Node.js >=24.9.0; более старые Хосты следуют своим собственным требованиям к Node.js. Один и тот же пакет обслуживает страницу «Плагины» настольного приложения, `dsh plugin --profile web add @devos-dsh/dsh-mnemon` в командной строке и Headless с помощью `dsh plugin --profile headless add @devos-dsh/dsh-mnemon`; для более старых хостов раздел [совместимости и обновления](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/docs/ru/reference/compatibility.md) называет подходящие им релизы. [Начало работы](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/docs/ru/guides/getting-started.md) продолжает отсюда, а раздел [совместимости и обновления](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/docs/ru/reference/compatibility.md) посвящён существующим установкам.
 
-## How it works
+<a id="how-it-works"></a>
+## Как это работает
 
-[![Source facts flow through a Strategy and Core validation into one View for the DSH Host](https://raw.githubusercontent.com/omdsh-dev/dsh-mnemon/main/docs/assets/diagrams/en/composable-memory.png)](https://github.com/omdsh-dev/dsh-mnemon/blob/main/docs/en/development/architecture.md)
+[![Факты Источников текут через Стратегию и проверку Core в одно представление View для Хоста DSH](https://raw.githubusercontent.com/omdsh-dev/dsh-mnemon/main/docs/assets/diagrams/en/composable-memory.png)](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/docs/ru/development/architecture.md)
 
-- **Sources** own memory and its operations: Runtime memory, Project Documents and Memory Spaces, whose Providers are its children.
-- A **Strategy** decides how the available Sources take part in a turn: what stays resident, what can be searched, and which tools and budgets apply. Enhancements add to it through standard slots.
-- **Core** validates the result into one immutable **View** for the turn. The DSH Host pins it to that turn and controls tool access.
+- **Источники** владеют памятью и её операциями: Память выполнения, Документы проекта и Пространства памяти, чьи Провайдеры являются их дочерними элементами.
+- **Стратегия** решает, как доступные Источники участвуют в ходе: что остаётся постоянно в контексте, что можно искать и какие инструменты и бюджеты применяются. Расширения дополняют её через стандартные слоты.
+- **Core** проверяет результат в одно неизменяемое представление (View) на ход. Хост DSH закрепляет его за этим ходом и контролирует доступ к инструментам.
 
-The same public contracts serve the shipped plugins and external repositories. [Architecture](https://github.com/omdsh-dev/dsh-mnemon/blob/main/docs/en/development/architecture.md) explains ownership, the turn lifecycle and the UI regions components contribute to.
+Одни и те же публичные контракты обслуживают как поставляемые плагины, так и внешние репозитории. Раздел [Архитектура](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/docs/ru/development/architecture.md) объясняет владение, жизненный цикл хода и области UI, в которые компоненты вносят свой вклад.
 
-## Official plugins
+<a id="official-plugins"></a>
+## Официальные плагины
 
-The Starter pins a tested combination of independently versioned packages. One main strategy runs at a time; the enhancements are off until you turn them on.
+Стартер закрепляет проверенную комбинацию независимо версионируемых пакетов. Одна основная стратегия выполняется за раз; расширения выключены, пока вы их не включите.
 
-| Package | Role | Default |
+| Пакет | Роль | По умолчанию |
 |---|---|---|
-| [dsh-mnemon-source-runtime](https://github.com/omdsh-dev/dsh-mnemon/blob/main/plugins/dsh-mnemon-source-runtime/README.md) | Runtime memory: USER.md, MEMORY.md, revisions and local storage | On |
-| [dsh-mnemon-source-documents](https://github.com/omdsh-dev/dsh-mnemon/blob/main/plugins/dsh-mnemon-source-documents/README.md) | Project Documents: Markdown, search, revisions and archiving | On |
-| [dsh-mnemon-source-memory-spaces](https://github.com/omdsh-dev/dsh-mnemon/blob/main/plugins/dsh-mnemon-source-memory-spaces/README.md) | Memory Spaces: durable evidence and their Providers | On |
-| [dsh-mnemon-source-skills](https://github.com/omdsh-dev/dsh-mnemon/blob/main/plugins/dsh-mnemon-source-skills/README.md) | Skills (experimental): DSH skills with versions, self-evolution from real conversations, tests and backtests, and a market of skills.sh, GitHub and Agent Skills sites | On (self-evolution off) |
-| [dsh-mnemon-source-mneko](https://github.com/omdsh-dev/dsh-mnemon/blob/main/plugins/dsh-mnemon-source-mneko/README.md) | Manage sessions across 80+ agents. Use authorized sessions as memory and pick up where you left off in any connected window. | Experimental. Source and `dsh-mneko` bridge off by default |
-| [dsh-mnemon-strategy-default-three-tier](https://github.com/omdsh-dev/dsh-mnemon/blob/main/plugins/dsh-mnemon-strategy-default-three-tier/README.md) | Layered strategy: resident runtime memory, the rest on demand | Selected |
-| [dsh-mnemon-strategy-general](https://github.com/omdsh-dev/dsh-mnemon/blob/main/plugins/dsh-mnemon-strategy-general/README.md) | General strategy: every available source in one budget | Off |
-| [dsh-mnemon-strategy-auto-capture](https://github.com/omdsh-dev/dsh-mnemon/blob/main/plugins/dsh-mnemon-strategy-auto-capture/README.md) | Active capture: in-turn guidance to keep useful facts | Off |
-| [dsh-mnemon-strategy-light-context](https://github.com/omdsh-dev/dsh-mnemon/blob/main/plugins/dsh-mnemon-strategy-light-context/README.md) | Light context: a shared ceiling on resident context | Off |
-| [dsh-mnemon-strategy-scoped](https://github.com/omdsh-dev/dsh-mnemon/blob/main/plugins/dsh-mnemon-strategy-scoped/README.md) | Scoped composition: ordered sources and a writable subset | Off |
+| [dsh-mnemon-source-runtime](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/plugins/dsh-mnemon-source-runtime/README.md) | Память выполнения: USER.md, MEMORY.md, ревизии и локальное хранение | Вкл. |
+| [dsh-mnemon-source-documents](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/plugins/dsh-mnemon-source-documents/README.md) | Документы проекта: Markdown, поиск, ревизии и архивация | Вкл. |
+| [dsh-mnemon-source-memory-spaces](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/plugins/dsh-mnemon-source-memory-spaces/README.md) | Пространства памяти: долгосрочные свидетельства и их Провайдеры | Вкл. |
+| [dsh-mnemon-source-skills](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/plugins/dsh-mnemon-source-skills/README.md) | Навыки (экспериментально): навыки DSH с версиями, самоэволюцией из реальных диалогов, тестами и бэктестами, а также маркетом skills.sh, GitHub и сайтов Agent Skills | Вкл. (самоэволюция выкл.) |
+| [dsh-mnemon-source-mneko](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/plugins/dsh-mnemon-source-mneko/README.md) | Управление сессиями более чем 80 агентов. Используйте авторизованные сессии как память и продолжайте с того же места в любом подключённом окне. | Экспериментально. Источник и мост `dsh-mneko` выключены по умолчанию |
+| [dsh-mnemon-strategy-default-three-tier](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/plugins/dsh-mnemon-strategy-default-three-tier/README.md) | Многоуровневая стратегия: постоянная память выполнения, остальное по запросу | Выбрана |
+| [dsh-mnemon-strategy-general](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/plugins/dsh-mnemon-strategy-general/README.md) | Общая стратегия: каждый доступный источник в одном бюджете | Выкл. |
+| [dsh-mnemon-strategy-auto-capture](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/plugins/dsh-mnemon-strategy-auto-capture/README.md) | Активная фиксация: указания внутри хода сохранять полезные факты | Выкл. |
+| [dsh-mnemon-strategy-light-context](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/plugins/dsh-mnemon-strategy-light-context/README.md) | Лёгкий контекст: общий предел постоянного контекста | Выкл. |
+| [dsh-mnemon-strategy-scoped](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/plugins/dsh-mnemon-strategy-scoped/README.md) | Ограниченный состав: упорядоченные источники и доступное для записи подмножество | Выкл. |
 
-Memory Spaces Providers: [Mnemon Native](https://github.com/omdsh-dev/dsh-mnemon/blob/main/plugins/dsh-mnemon-provider-mnemon-native/README.md) (default, local) · [OpenViking](https://github.com/omdsh-dev/dsh-mnemon/blob/main/plugins/dsh-mnemon-provider-openviking/README.md) · [Honcho](https://github.com/omdsh-dev/dsh-mnemon/blob/main/plugins/dsh-mnemon-provider-honcho/README.md) · [Mem0](https://github.com/omdsh-dev/dsh-mnemon/blob/main/plugins/dsh-mnemon-provider-mem0/README.md) · [Hindsight](https://github.com/omdsh-dev/dsh-mnemon/blob/main/plugins/dsh-mnemon-provider-hindsight/README.md) · [Holographic](https://github.com/omdsh-dev/dsh-mnemon/blob/main/plugins/dsh-mnemon-provider-holographic/README.md) · [RetainDB](https://github.com/omdsh-dev/dsh-mnemon/blob/main/plugins/dsh-mnemon-provider-retaindb/README.md) · [ByteRover](https://github.com/omdsh-dev/dsh-mnemon/blob/main/plugins/dsh-mnemon-provider-byterover/README.md) · [Supermemory](https://github.com/omdsh-dev/dsh-mnemon/blob/main/plugins/dsh-mnemon-provider-supermemory/README.md). Third-party Providers stay off until configured; graph, deletion and enumeration capabilities differ by backend. See [Providers](https://github.com/omdsh-dev/dsh-mnemon/blob/main/docs/en/guides/memory-providers.md).
+Провайдеры Пространств памяти: [Mnemon Native](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/plugins/dsh-mnemon-provider-mnemon-native/README.md) (`dsh-mnemon-provider-mnemon-native`, по умолчанию, локальный) · [OpenViking](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/plugins/dsh-mnemon-provider-openviking/README.md) (`dsh-mnemon-provider-openviking`) · [Honcho](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/plugins/dsh-mnemon-provider-honcho/README.md) (`dsh-mnemon-provider-honcho`) · [Mem0](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/plugins/dsh-mnemon-provider-mem0/README.md) (`dsh-mnemon-provider-mem0`) · [Hindsight](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/plugins/dsh-mnemon-provider-hindsight/README.md) (`dsh-mnemon-provider-hindsight`) · [Holographic](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/plugins/dsh-mnemon-provider-holographic/README.md) (`dsh-mnemon-provider-holographic`) · [RetainDB](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/plugins/dsh-mnemon-provider-retaindb/README.md) (`dsh-mnemon-provider-retaindb`) · [ByteRover](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/plugins/dsh-mnemon-provider-byterover/README.md) (`dsh-mnemon-provider-byterover`) · [Supermemory](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/plugins/dsh-mnemon-provider-supermemory/README.md) (`dsh-mnemon-provider-supermemory`). Сторонние Провайдеры остаются выключенными до настройки; возможности графа, удаления и перечисления различаются по бэкендам. См. раздел [Провайдеры](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/docs/ru/guides/memory-providers.md).
 
-## Build your own
+<a id="build-your-own"></a>
+## Создайте свой собственный
 
-Define a Source or Strategy with `dsh-mnemon/extension-sdk`, add an enhancement through the standard slots, or write a Memory Spaces driver with `dsh-mnemon-source-memory-spaces/provider-sdk`. A component can also add its own settings and Status card to the pages dsh-mnemon shows. Your repository owns its manifest, dependencies, tests and build; DSH installs and mounts it, and choosing it as the main strategy is a separate decision.
+Определите Источник или Стратегию с помощью `dsh-mnemon/extension-sdk`, добавьте расширение через стандартные слоты или напишите драйвер Пространств памяти с `dsh-mnemon-source-memory-spaces/provider-sdk`. Компонент также может добавлять собственные настройки и карточку статуса на страницы, которые показывает dsh-mnemon. Ваш репозиторий владеет своим манифестом, зависимостями, тестами и сборкой; DSH устанавливает и монтирует его, а выбор его в качестве основной стратегии — отдельное решение.
 
-Start with the [plugin author guide](https://github.com/omdsh-dev/dsh-mnemon/blob/main/docs/en/development/extensions.md). Discuss new capabilities and Providers in an Issue before a pull request; see [CONTRIBUTING](https://github.com/omdsh-dev/dsh-mnemon/blob/main/CONTRIBUTING.md).
+Начните с [руководства для авторов плагинов](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/docs/ru/development/extensions.md). Обсуждайте новые возможности и Провайдеров в Issue до отправки pull request; см. [CONTRIBUTING](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/CONTRIBUTING.md).
 
-## Data and trust
+<a id="data-and-trust"></a>
+## Данные и доверие
 
-- Runtime memory and Project Documents are local files; Mnemon Native is local. Third-party Providers use their own services and scopes.
-- Turning a component off does not erase its memory, and changing the storage location does not move data. Use ZIP backup to carry it.
-- Skills keeps its evolution data (suggestions, test cases and the conversations reviews read, with secrets redacted) in the local storage root, outside backups. An Agent follows a skill from the market as written, so preview it before installing.
-- Git sync publishes the same Mnemon Pack payload as readable files to a repository you own, so another machine can pull it, with **Sync now**, **Check remote** before anything is written, or **Automatic sync**. When two machines wrote one subject differently, both wordings stay until you accept and apply a **Memory reconciliation** plan; see [Git repository sync](https://github.com/omdsh-dev/dsh-mnemon/blob/main/docs/en/guides/operations.md#git-repository-sync).
-- Saved Provider credentials stay on the Host and are never exported. Backups still contain private memory; protect them.
-- Sources and Strategies are trusted in-process JavaScript, not sandboxed code. Remembered history never outranks current instructions.
+- Память выполнения и Документы проекта — это локальные файлы; Mnemon Native — локальный. Сторонние Провайдеры используют свои собственные сервисы и области видимости.
+- Отключение компонента не стирает его память, а изменение расположения хранения не перемещает данные. Используйте резервную копию ZIP для их переноса.
+- Навыки хранят данные эволюции (предложения, тестовые кейсы и диалоги, которые читают обзоры, с вычищенными секретами) в локальном корне хранения, вне резервных копий. Агент следует навыку из маркета так, как он написан, поэтому просматривайте его перед установкой.
+- Синхронизация с Git публикует ту же нагрузку Mnemon Pack в виде читаемых файлов в репозиторий, которым вы владеете, чтобы другая машина могла его подтянуть, — с **Синхронизировать сейчас**, **Проверить удалённый** перед записью чего-либо или **Автоматическая синхронизация**. Когда две машины записали одну тему по-разному, обе формулировки сохраняются, пока вы не примете и не примените план **Согласования памяти**; см. [синхронизацию с Git-репозиторием](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/docs/ru/guides/operations.md).
+- Сохранённые учётные данные Провайдеров остаются на Хосте и никогда не экспортируются. Резервные копии всё равно содержат личную память — защищайте их.
+- Источники и Стратегии — это доверенный JavaScript, исполняемый внутри процесса, а не код в песочнице. Запомненная история никогда не стоит выше текущих инструкций.
 
-[Backup and recovery](https://github.com/omdsh-dev/dsh-mnemon/blob/main/docs/en/guides/operations.md) · [Security policy](https://github.com/omdsh-dev/dsh-mnemon/blob/main/SECURITY.md) · [Release history](https://github.com/omdsh-dev/dsh-mnemon/blob/main/docs/en/releases/README.md) · [Roadmap](https://github.com/omdsh-dev/dsh-mnemon/blob/main/docs/en/roadmap.md)
+[Резервное копирование и восстановление](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/docs/ru/guides/operations.md) · [Политика безопасности](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/SECURITY.md) · [История версий](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/docs/ru/releases/README.md) · [Дорожная карта](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/docs/ru/roadmap.md)
 
-## Develop and verify
+<a id="develop-and-verify"></a>
+## Разработка и проверка
 
 ```sh
 pnpm install --frozen-lockfile
@@ -167,18 +179,20 @@ pnpm verify
 pnpm verify:plugins
 ```
 
-Use Node.js `^22.19.0 || >=24.0.0` and pnpm. `node scripts/serve-e2e.mjs` starts a disposable real WebUI; add `--docs-demo` for the seeded project behind these screenshots, and `--live-model` to have the DeepSeek API answer, with the key read from `DEEPSEEK_API_KEY`. Mechanical tests are not claims about model accuracy or live cloud Providers. [Development and verification](https://github.com/omdsh-dev/dsh-mnemon/blob/main/docs/en/development/README.md).
+Используйте Node.js `^22.19.0 || >=24.0.0` и pnpm. `node scripts/serve-e2e.mjs` запускает одноразовый реальный WebUI; добавьте `--docs-demo` для заданного проекта, стоящего за этими скриншотами, и `--live-model`, чтобы DeepSeek API отвечал по-настоящему, с ключом, прочитанным из `DEEPSEEK_API_KEY`. Механические тесты не являются утверждениями о точности модели или живых облачных Провайдерах. [Разработка и проверка](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/docs/ru/development/README.md).
 
-## Star History
+<a id="star-history"></a>
+## История звёзд
 
 <a href="https://www.star-history.com/?repos=omdsh-dev%2Fdsh-mnemon&type=timeline&legend=bottom-right">
  <picture>
    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=omdsh-dev/dsh-mnemon&type=timeline&theme=dark&legend=bottom-right" />
    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=omdsh-dev/dsh-mnemon&type=timeline&legend=bottom-right" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=omdsh-dev/dsh-mnemon&type=timeline&legend=bottom-right" />
+   <img alt="График истории звёзд" src="https://api.star-history.com/chart?repos=omdsh-dev/dsh-mnemon&type=timeline&legend=bottom-right" />
  </picture>
 </a>
 
-## License
+<a id="license"></a>
+## Лицензия
 
-[MIT](https://github.com/omdsh-dev/dsh-mnemon/blob/main/LICENSE). Third-party providers keep their own licenses and terms; see [Third-party notices](https://github.com/omdsh-dev/dsh-mnemon/blob/main/THIRD_PARTY_NOTICES.md).
+[MIT](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/LICENSE). Сторонние провайдеры сохраняют свои собственные лицензии и условия; см. [Уведомления сторонних разработчиков](https://github.com/alexey-marochkin/dsh-mnemon/blob/main/THIRD_PARTY_NOTICES.md).

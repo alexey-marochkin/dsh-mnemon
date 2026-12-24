@@ -121,6 +121,7 @@ export interface DshBundleChange {
 }
 
 const DSH_MNEMON_PACKAGE = 'dsh-mnemon'
+const DSH_MNEMON_NPM_PACKAGE = '@devos-dsh/dsh-mnemon'
 const MNEMON_NPM_PACKAGE = '@mnemon-dev/mnemon'
 const SUBPACKAGE = /^dsh-mnemon-(source|strategy|provider)-[a-z0-9][a-z0-9._-]*$/
 
@@ -129,7 +130,7 @@ export function isVersionComponentId(value: unknown): value is VersionComponentI
 }
 const MNEMON_MODULE = 'github.com/mnemon-dev/mnemon'
 const PACKAGE_MANIFEST_PATH = [new URL('../package.json', import.meta.url), new URL('../../package.json', import.meta.url)]
-  .map(url => fileURLToPath(url)).find(path => manifest(path)?.name === DSH_MNEMON_PACKAGE) ?? fileURLToPath(new URL('../package.json', import.meta.url))
+  .map(url => fileURLToPath(url)).find(path => manifest(path)?.name === DSH_MNEMON_NPM_PACKAGE) ?? fileURLToPath(new URL('../package.json', import.meta.url))
 const LOADED_VERSION = manifest(PACKAGE_MANIFEST_PATH)?.version
 export function pluginPackageVersion(): string {
   return LOADED_VERSION ?? '0.0.0'
@@ -263,8 +264,12 @@ export async function fetchNpmLatest(name: string, tag = 'latest'): Promise<stri
   return typeof version === 'string' ? version : undefined
 }
 
-function dependencySpec(profile: PackageManifest | undefined, name = DSH_MNEMON_PACKAGE): string | undefined {
+function dependencySpec(profile: PackageManifest | undefined, name = DSH_MNEMON_NPM_PACKAGE): string | undefined {
   return profile?.dependencies?.[name] ?? profile?.devDependencies?.[name]
+}
+
+function packageDirIn(profileDir: string, npmName: string): string {
+  return join(profileDir, 'node_modules', ...npmName.split('/'))
 }
 
 function exactVersion(spec: string | undefined): string | undefined {
@@ -520,7 +525,7 @@ export class VersionUpdateManager {
 
   private installedVersion(install: DshInstall): string {
     const diskPath = install.mode === 'npm' && install.profileDir !== undefined
-      ? packageAt(install.profileDir, DSH_MNEMON_PACKAGE) : undefined
+      ? packageAt(install.profileDir, DSH_MNEMON_NPM_PACKAGE) : undefined
     const recorded = install.mode === 'npm' && install.profileDir !== undefined && diskPath !== undefined
       ? exactVersion(dependencySpec(manifest(join(install.profileDir, 'package.json')))) : undefined
     if (recorded !== undefined) return recorded
@@ -559,7 +564,7 @@ export class VersionUpdateManager {
   }
 
   private latestDshMnemonVersion(): Promise<string | undefined> {
-    return this.latestPackageVersion(DSH_MNEMON_PACKAGE, this.currentDshMnemonVersion)
+    return this.latestPackageVersion(DSH_MNEMON_NPM_PACKAGE, this.currentDshMnemonVersion)
   }
 
   private async latestMnemonVersion(): Promise<string | undefined> {
@@ -642,7 +647,7 @@ export class VersionUpdateManager {
 
   private subpackages(install: DshInstall): Array<{ status: VersionPackageStatus; manifestPath?: string }> {
     const starterPath = install.mode === 'npm' && install.profileDir !== undefined
-      ? packageAt(install.profileDir, DSH_MNEMON_PACKAGE) ?? this.packageManifestPath : this.packageManifestPath
+      ? packageAt(install.profileDir, DSH_MNEMON_NPM_PACKAGE) ?? this.packageManifestPath : this.packageManifestPath
     const starter = manifest(starterPath)
     const starterReplaced = this.installedVersion(install) !== this.runningVersion
     const profile = install.profileDir === undefined ? undefined : manifest(join(install.profileDir, 'package.json'))
@@ -778,8 +783,9 @@ export class VersionUpdateManager {
     const child = component === DSH_MNEMON_PACKAGE ? undefined : this.subpackages(install).find(item => item.status.id === component)?.status
     if (component !== DSH_MNEMON_PACKAGE && child === undefined) throw new Error(`Unknown version component: ${String(component)}`)
     if (child !== undefined && !child.updateSupported) throw new Error('This subpackage must be updated through its Starter or original installation method')
+    const npmName = child === undefined ? DSH_MNEMON_NPM_PACKAGE : component
     const previousVersion = child?.current ?? this.currentDshMnemonVersion
-    const latest = await this.latestPackageVersion(component, previousVersion)
+    const latest = await this.latestPackageVersion(npmName, previousVersion)
     if (latest === undefined) throw new Error('Unable to verify the latest dsh-mnemon release')
     if (compareVersions(previousVersion, latest) >= 0) {
       const restartRequired = component === DSH_MNEMON_PACKAGE ? previousVersion !== this.runningVersion : this.replaced(component, previousVersion)
@@ -791,8 +797,8 @@ export class VersionUpdateManager {
       throw new Error('This dsh-mnemon installation cannot be updated automatically')
     }
     const profileDir = install.profileDir
-    const spec = `${component}@${latest}`
-    const packageDir = join(profileDir, 'node_modules', component)
+    const spec = `${npmName}@${latest}`
+    const packageDir = packageDirIn(profileDir, npmName)
     const update = async () => {
       if (installer !== undefined) {
         const result = await this.updateThroughDsh(installer, profileDir, component, previousVersion, latest)
@@ -814,7 +820,7 @@ export class VersionUpdateManager {
       return await update()
     } catch (error) {
       const locked = isLockedError(error)
-      if (locked && emptyPackageShell(packageDir) && exactVersion(dependencySpec(manifest(join(profileDir, 'package.json')), component)) === latest) {
+      if (locked && emptyPackageShell(packageDir) && exactVersion(dependencySpec(manifest(join(profileDir, 'package.json')), npmName)) === latest) {
         const healed = await this.recoverEmptyShell(profileDir, component, previousVersion, latest, installer !== undefined, pnpm)
         if (healed !== undefined) return healed
       }
@@ -858,7 +864,7 @@ export class VersionUpdateManager {
     usePluginCommand: boolean,
     pnpm: string | undefined,
   ): Promise<VersionUpdateResult | undefined> {
-    const packageDir = join(profileDir, 'node_modules', component)
+    const packageDir = packageDirIn(profileDir, component === DSH_MNEMON_PACKAGE ? DSH_MNEMON_NPM_PACKAGE : component)
     if (!removeEmptyPackageShell(packageDir)) return undefined
     try {
       let output: string | undefined
@@ -881,7 +887,8 @@ export class VersionUpdateManager {
   }
 
   private async updateThroughPluginCommand(profileDir: string, profileName: string | undefined, component: VersionComponentId, previousVersion: string, latest: string): Promise<VersionUpdateResult> {
-    const spec = `${component}@${latest}`
+    const npmName = component === DSH_MNEMON_PACKAGE ? DSH_MNEMON_NPM_PACKAGE : component
+    const spec = `${npmName}@${latest}`
     const command = await this.pluginCommand().catch(() => undefined)
     if (command === undefined) {
       throw new Error(`This DSH does not install over an installed plugin and offers no plugin command here; quit DSH, run \`dsh plugin --profile ${profileName ?? '<profile>'} add ${spec}\`, then start DSH again`)
@@ -900,12 +907,13 @@ export class VersionUpdateManager {
         packageResult: { output: result.output, ...(result.logPath === undefined ? {} : { logPath: result.logPath }), ...(result.kind === undefined ? {} : { kind: result.kind }) },
       })}`)
     }
-    const installedVersion = manifest(join(profileDir, 'node_modules', component, 'package.json'))?.version
+    const installedVersion = manifest(join(packageDirIn(profileDir, npmName), 'package.json'))?.version
     return this.completePackageUpdate(component, previousVersion, latest, installedVersion, result.output.trim())
   }
 
   private async updateThroughDsh(installer: DshBundleInstaller, profileDir: string, component: VersionComponentId, previousVersion: string, latest: string): Promise<VersionUpdateResult | undefined> {
-    const spec = `${component}@${latest}`
+    const npmName = component === DSH_MNEMON_PACKAGE ? DSH_MNEMON_NPM_PACKAGE : component
+    const spec = `${npmName}@${latest}`
     let change: DshBundleChange
     try {
       change = await installer.installBundle(spec, { enabled: false })
@@ -916,8 +924,8 @@ export class VersionUpdateManager {
     if (change.application === 'failed' && change.error?.code === 'already-installed') return undefined
     if (change.application === 'failed' || change.application === 'cancelled') throw new Error(`DSH could not install ${spec}: ${dshFailure(change)}`)
     const installedVersion = this.platform === 'win32'
-      ? manifest(join(profileDir, 'node_modules', component, 'package.json'))?.version
-      : (await installer.listBundles()).find(bundle => bundle.name === component)?.version
+      ? manifest(join(packageDirIn(profileDir, npmName), 'package.json'))?.version
+      : (await installer.listBundles()).find(bundle => bundle.name === npmName)?.version
     return this.completePackageUpdate(component, previousVersion, latest, installedVersion, output)
   }
 }

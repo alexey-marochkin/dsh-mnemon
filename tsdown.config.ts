@@ -5,7 +5,7 @@ import type { UserConfig, TsdownPlugin } from 'tsdown'
 import { transform } from 'lightningcss'
 import ts from 'typescript'
 
-const PLUGIN_ID = 'dsh-mnemon'
+const PLUGIN_ID = '@devos-dsh/dsh-mnemon'
 const PROJECT_ROOT = dirname(fileURLToPath(import.meta.url))
 const CLIENT_EXTERNALS = [
   /^react(?:\/.*)?$/,

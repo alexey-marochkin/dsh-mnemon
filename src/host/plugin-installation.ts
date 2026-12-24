@@ -47,7 +47,7 @@ function manifest(path: string): PackageManifest | undefined {
 }
 
 const PACKAGE_MANIFEST = [new URL('../package.json', import.meta.url), new URL('../../package.json', import.meta.url)]
-  .map(url => fileURLToPath(url)).map(manifest).find(value => value?.name === 'dsh-mnemon')
+  .map(url => fileURLToPath(url)).map(manifest).find(value => value?.name === 'dsh-mnemon' || value?.name === '@devos-dsh/dsh-mnemon')
 function dshCommand(): DshCommand | undefined {
   const script = process.argv[1]
   if (script !== undefined && existsSync(script)) {

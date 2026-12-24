@@ -1,4 +1,5 @@
 import type { Context } from '@deepseek-ai/cordis'
+import manifest from '../package.json' with { type: 'json' }
 import { prepareStarterResolution } from './starter-resolution.ts'
 
 const groupKey = Symbol.for('cordis.group')
@@ -19,7 +20,7 @@ async function starterEntries(ctx: Context, config: unknown): Promise<unknown> {
   if (!profile?.startedBundles.some(name => name.startsWith('dsh-mnemon-strategy-'))) return config
   const app = await import('@deepseek-ai/dsh-app-boot')
   const loaded = app.loadProfileDirectory('dsh-mnemon', profile.dir, profile.installAnchor)
-  if (!loaded.layers.some(layer => layer.packageName === 'dsh-mnemon')) return config
+  if (!loaded.layers.some(layer => layer.packageName === manifest.name)) return config
   const duplicates = loaded.layers.filter(layer => {
     if (!layer.packageName.startsWith('dsh-mnemon-strategy-') || layer.patches.length !== 1) return false
     const patch = layer.patches[0]!
@@ -33,7 +34,7 @@ async function starterEntries(ctx: Context, config: unknown): Promise<unknown> {
   const duplicateIds = new Set(duplicates.map(layer => layer.patches[0]!.insert![0]!.id))
   const layers = loaded.layers.filter(layer => !redundant.includes(layer.packageName))
   const rows = app.composeEntries([app.readProfilePatches('dsh-mnemon', profile, { ...loaded, layers })])
-  const owners = rows.filter(row => row.id === 'mnemon-bundle' && row.name === 'dsh-mnemon/bundle')
+  const owners = rows.filter(row => row.id === 'mnemon-bundle' && row.name === `${manifest.name}/bundle`)
   const bundle = owners[0]
   if (owners.length !== 1 || !Array.isArray(bundle?.config)) return config
   const flatten = (values: typeof rows): typeof rows => values.flatMap(row => [row, ...(row.group && Array.isArray(row.config) ? flatten(row.config) : [])])

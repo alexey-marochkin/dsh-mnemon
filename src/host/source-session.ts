@@ -132,6 +132,13 @@ export class SourceSession {
   identity() {
     return this.selected(this.activeTurn())
   }
+  async offersRoute(routeId: string): Promise<boolean> {
+    const turn = this.activeTurn()
+    if (turn === undefined) return false
+    const source = await this.selected(turn)
+    this.assertTurn(turn)
+    return viewDispatchLookup(turn.view).route(source.sourceInstanceKey, routeId) !== undefined
+  }
   mutate<T>(operation: string, input: unknown, signal?: AbortSignal): Promise<T> {
     return this.execute<T>('mutate', operation, input, signal)
   }

@@ -1,5 +1,5 @@
 {
-  "name": "dsh-mnemon",
+  "name": "@devos-dsh/dsh-mnemon",
   "version": "1.0.3",
   "description": "Composable, view-based context for DeepSeek Harness. Pluggable sources and strategies, with layered memory and self-evolving skills out of the box.",
   "keywords": [
@@ -36,11 +36,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/omdsh-dev/dsh-mnemon.git"
+    "url": "git+https://github.com/alexey-marochkin/dsh-mnemon.git"
   },
-  "homepage": "https://github.com/omdsh-dev/dsh-mnemon#readme",
+  "homepage": "https://devos.aicent.ru/dsh-plugins/dsh-mnemon/",
   "bugs": {
-    "url": "https://github.com/omdsh-dev/dsh-mnemon/issues"
+    "url": "https://github.com/alexey-marochkin/dsh-mnemon/issues"
   },
   "license": "MIT",
   "publishConfig": {
@@ -112,6 +112,7 @@
     "bin/repair-legacy-session.mjs",
     "cordis.patch.yml",
     "README.md",
+    "README.en.md",
     "README.zh-CN.md",
     "THIRD_PARTY_NOTICES.md",
     "SECURITY.md",
@@ -196,7 +197,7 @@
   "scripts": {
     "verify:windows-pnpm": "node --experimental-strip-types scripts/verify-windows-pnpm.mjs",
     "build": "tsdown && tsc -p tsconfig.types.json && node scripts/link-bundle-declarations.mjs",
-    "prepublishOnly": "pnpm run verify",
+    "prepublishOnly": "node scripts/verify-package-contents.mjs",
     "lint:package": "publint --strict && attw --pack . --profile esm-only --quiet",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
@@ -221,6 +222,7 @@
     "@deepseek-ai/cosmokit": "^1.8.5",
     "@deepseek-ai/schemastery": "^3.18.4",
     "dsh-mneko": "^1.1.2",
+    "dsh-mnemon": "1.0.3",
     "dsh-mnemon-provider-byterover": "0.5.13",
     "dsh-mnemon-provider-hindsight": "0.5.11",
     "dsh-mnemon-provider-holographic": "0.5.12",

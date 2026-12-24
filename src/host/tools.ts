@@ -10,7 +10,7 @@ import { unofferedViewId } from './view-presentation.ts'
 import { generationSourceIndex, viewDispatchLookup } from './source-session.ts'
 import { agentScope, type MnemonAgentRuntimeSource, type MnemonRuntimeGraph } from './runtime.ts'
 import { isSubagent, MnemonSubagentCoordinator } from './subagent.ts'
-import { memoryReadPresentation, memoryWritePresentation, namedToolPresentation } from './activity-presentation.ts'
+import { memoryReadPresentation, memorySpaceRoutePresentation, memoryWritePresentation, namedToolPresentation } from './activity-presentation.ts'
 import { assertAgentMemoryIncluded } from './workspace-exclusion.ts'
 
 const text = (value: unknown): Array<{ type: 'text'; text: string }> => [{
@@ -212,6 +212,17 @@ function registerViewTools(ctx: HostContextShape, { runtimeFor, config, composab
   } as never))
 }
 
+function skippedMemorySpaceRouteResult(routeId: 'recall' | 'related'): Record<string, unknown> {
+  const toolName = routeId === 'recall' ? 'mnemon_recall' : 'mnemon_related'
+  return {
+    status: 'skipped',
+    skipped: true,
+    notRun: true,
+    routeId,
+    reason: `Memory Spaces ${routeId} is not offered by the current View because no active Memory Space provides this route. Do not retry ${toolName} in this turn; continue with Project Documents (mnemon_document_search) or Runtime memory.`,
+  }
+}
+
 function registerMemorySpaceReadTools(ctx: HostContextShape, { sourceFor, requireSource }: ToolHelpers, coordinator: MnemonSubagentCoordinator): void {
   ctx.tools.register(definition({
     name: 'mnemon_memory_bodies',
@@ -243,11 +254,12 @@ function registerMemorySpaceReadTools(ctx: HostContextShape, { sourceFor, requir
     output: {
       schema: JSON_OBJECT_OUTPUT,
       render: (_args: unknown, value: unknown) => text(value),
-      presentationMeta: namedToolPresentation('mnemon_recall'),
+      presentationMeta: memorySpaceRoutePresentation('mnemon_recall'),
     },
     async execute(args: { query: string; mode?: 'smart' | 'keyword' | 'basic'; limit?: number; memoryBodyIds?: string[] }, exec: ToolExecution) {
       requireSource(exec, 'memory-spaces', 'recall')
       const agent = requireAgent(exec)
+      if (typeof coordinator.offersMemorySpaceRoute === 'function' && !await coordinator.offersMemorySpaceRoute(agent, 'recall')) return skippedMemorySpaceRouteResult('recall')
       return coordinator.recall(agent, args, exec.signal, { requirePinnedView: true })
     },
     presentCall: (args: { query: string }) => ({ card: 'generic', title: 'Recall Mnemon memory', kind: 'search', rawInput: args.query }),
@@ -268,10 +280,11 @@ function registerMemorySpaceReadTools(ctx: HostContextShape, { sourceFor, requir
       required: ['id'],
     },
     output: { schema: JSON_OBJECT_OUTPUT, render: (_args: unknown, value: unknown) => text(value),
-      presentationMeta: namedToolPresentation('mnemon_related') },
+      presentationMeta: memorySpaceRoutePresentation('mnemon_related') },
     async execute(args: { id: string; depth?: number; edge?: EdgeType; memoryBodyId?: string }, exec: ToolExecution) {
       requireSource(exec, 'memory-spaces', 'related')
       const agent = requireAgent(exec)
+      if (typeof coordinator.offersMemorySpaceRoute === 'function' && !await coordinator.offersMemorySpaceRoute(agent, 'related')) return skippedMemorySpaceRouteResult('related')
       return coordinator.related(agent, args.id, args.memoryBodyId, exec.signal, {
         ...(args.depth === undefined ? {} : { depth: args.depth }),
         ...(args.edge === undefined ? {} : { edge: args.edge }),

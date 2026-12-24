@@ -534,7 +534,7 @@ describe('dsh-mnemon plugin composition', () => {
   })
 
   it('anchors client discovery on the Host Entry while the Starter declares every plugin', () => {
-    expect(bundlePatch).toMatch(/- id: mnemon\n(?:\s+#.*\n)*\s+name: dsh-mnemon\n/u)
+    expect(bundlePatch).toMatch(/- id: mnemon\n(?:\s+#.*\n)*\s+name: '@devos-dsh\/dsh-mnemon'\n/u)
     expect(bundlePatch).not.toContain('bundledContributions')
     expect(bundlePatch).not.toContain('name: dsh-mnemon/core')
   })
@@ -805,7 +805,7 @@ describe('explicit default Starter', () => {
       'dsh-mnemon-source-runtime', 'dsh-mnemon-source-documents', 'dsh-mnemon-source-memory-spaces', 'dsh-mnemon-strategy-default-three-tier',
     ])
     const patch = readFileSync(new URL('../cordis.patch.yml', import.meta.url), 'utf8')
-    expect(patch).toMatch(/- insert:\n(?:    #.*\n)*    - id: mnemon-bundle\n      name: dsh-mnemon\/bundle\n      group: true\n      disabled: !!js/u)
+    expect(patch).toMatch(/- insert:\n(?:    #.*\n)*    - id: mnemon-bundle\n      name: '@devos-dsh\/dsh-mnemon\/bundle'\n      group: true\n      disabled: !!js/u)
     expect(patch).not.toContain('mnemon-starter')
     expect(patch).not.toContain('inject:')
     expect(patch).toMatch(/        - id: mnemon\n          # Core\/Host/u)
@@ -1024,6 +1024,7 @@ describe('profile generation imports against host-owned framework packages', () 
     const dependencies = { ...repoManifest.dependencies, ...repoManifest.peerDependencies }
     const hostModules = join(directory, 'profiles/node_modules')
     for (const name of Object.keys(dependencies)) {
+      if (name === 'dsh-mnemon') continue
       const target = join(name.startsWith('@deepseek-ai/') ? hostModules : installed, name)
       mkdirSync(dirname(target), { recursive: true })
       symlinkSync(join(repoRoot, 'node_modules', name), target, 'junction')

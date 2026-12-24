@@ -441,6 +441,11 @@ export class MnemonSubagentCoordinator {
       ...(evidence.unavailable === undefined ? {} : { unavailable: evidence.unavailable }) }) as unknown as RecallResult
   }
 
+  async offersMemorySpaceRoute(parent: HostAgent, routeId: 'recall' | 'related'): Promise<boolean> {
+    const authority = this.recallAuthority(parent, true)
+    return authority === undefined ? false : authority.source.offersRoute(routeId)
+  }
+
   private async readRoute(parent: HostAgent, typeId: string, routeId: string, input: unknown, signal: AbortSignal, required: boolean): Promise<MemoryEvidence> {
     signal.throwIfAborted()
     const graph = this.runtimeSource.forAgent(parent)

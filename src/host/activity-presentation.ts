@@ -3,6 +3,7 @@ import { mutationResultCommitted } from './receipts.ts'
 import { truncate } from '../sdk/input.ts'
 
 export const MNEMON_ACTIVITY_SCHEMA = 'dsh-mnemon.activity/v1' as const
+export const SKIPPED_MEMORY_SPACE_ACTIVITY_SCHEMA = 'dsh-mnemon.activity-skipped/v1' as const
 
 const MAX_ITEMS = 8
 const MAX_TITLE = 160
@@ -92,6 +93,21 @@ type RecordedToolName = { [Name in MemoryToolName]: (typeof MEMORY_TOOLS)[Name] 
 export function namedToolPresentation(name: RecordedToolName): (args: unknown, value: unknown) => JsonValue {
   const tool = MEMORY_TOOLS[name]
   return tool.kind === 'write' ? memoryWritePresentation(tool.sourceTypeId, tool.operation) : memoryReadPresentation(tool.sourceTypeId, tool.operation)
+}
+
+/** Records no turn-activity entry when a Memory Spaces route is not offered by the View. */
+export function memorySpaceRoutePresentation(name: 'mnemon_recall' | 'mnemon_related'): (args: unknown, value: unknown) => JsonValue {
+  const base = namedToolPresentation(name)
+  return (args, value) => {
+    const record = object(value)
+    return record?.status === 'skipped' && record.skipped === true
+      ? { schema: SKIPPED_MEMORY_SPACE_ACTIVITY_SCHEMA }
+      : base(args, value)
+  }
+}
+
+export function isSkippedMemorySpaceActivityMeta(value: unknown): boolean {
+  return object(value)?.schema === SKIPPED_MEMORY_SPACE_ACTIVITY_SCHEMA
 }
 
 function validItem(value: unknown): value is MemoryActivityItem {
