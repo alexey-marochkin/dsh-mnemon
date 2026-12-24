@@ -20,9 +20,8 @@ describe('fork Loader bridge for client-modules', () => {
     expect(clientPath.startsWith(join(root, 'bridge'))).toBe(false)
 
     // Relative resolution against a profile directory baseUrl must land inside this package's bridge folder.
-    const simulatedProfileDir = 'C:/fake-dsh/profiles/desktop/'
-    const resolvedFile = fileURLToPath(new URL('./node_modules/@devos-dsh/dsh-mnemon/bridge/index.mjs', `file:///${simulatedProfileDir.replace(/^\//u, '')}`))
-    expect(resolvedFile.replace(/\\/gu, '/')).toBe('C:/fake-dsh/profiles/desktop/node_modules/@devos-dsh/dsh-mnemon/bridge/index.mjs')
+    expect(new URL('./node_modules/@devos-dsh/dsh-mnemon/bridge/index.mjs', 'file:///tmp/fake-dsh/profiles/desktop/').href)
+      .toBe('file:///tmp/fake-dsh/profiles/desktop/node_modules/@devos-dsh/dsh-mnemon/bridge/index.mjs')
 
     // The bridge re-exports the fork host apply with Config and provide metadata.
     const bridgeModule = await import(pathToFileURL(join(root, 'bridge/index.mjs')).href)
