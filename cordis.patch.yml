@@ -30,10 +30,10 @@
       config:
         - id: mnemon
           # Core/Host and default settings. Sources own their independent Entries.
-          # Path-like specifier resolves bridge/index.mjs inside the active profile so
-          # client-modules anchors the graph row and its client bundle on "dsh-mnemon"
-          # (matching external: ["dsh-mnemon/client"] declared by official Sources).
-          name: './node_modules/@devos-dsh/dsh-mnemon/bridge/index.mjs'
+          # Relative names in a bundle patch anchor to the bundle package directory
+          # (dsh-app-boot anchorInsertedPluginNames). Bridge manifest name is "dsh-mnemon",
+          # matching external: ["dsh-mnemon/client"] declared by official Sources.
+          name: './bridge/index.mjs'
           config:
             routingGuidance: true
             lifecycleEnabled: true
