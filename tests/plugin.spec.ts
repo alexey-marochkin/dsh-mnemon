@@ -534,7 +534,7 @@ describe('dsh-mnemon plugin composition', () => {
   })
 
   it('anchors client discovery on the Host Entry while the Starter declares every plugin', () => {
-    expect(bundlePatch).toMatch(/- id: mnemon\n(?:\s+#.*\n)*\s+name: '@devos-dsh\/dsh-mnemon'\n/u)
+    expect(bundlePatch).toMatch(/- id: mnemon\n(?:\s+#.*\n)*\s+name: '\.\/node_modules\/@devos-dsh\/dsh-mnemon\/bridge\/index\.mjs'\n/u)
     expect(bundlePatch).not.toContain('bundledContributions')
     expect(bundlePatch).not.toContain('name: dsh-mnemon/core')
   })

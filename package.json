@@ -1,6 +1,6 @@
 {
   "name": "@devos-dsh/dsh-mnemon",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Composable, view-based context for DeepSeek Harness. Pluggable sources and strategies, with layered memory and self-evolving skills out of the box.",
   "keywords": [
     "deepseek-harness",
@@ -109,6 +109,7 @@
     "locale",
     "docs/assets/icon.svg",
     "lib",
+    "bridge",
     "bin/repair-legacy-session.mjs",
     "cordis.patch.yml",
     "README.md",

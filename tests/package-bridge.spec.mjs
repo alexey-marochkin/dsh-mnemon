@@ -1,0 +1,42 @@
+import { existsSync, readFileSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { describe, expect, it } from 'vitest'
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+
+describe('fork Loader bridge for client-modules', () => {
+  it('anchors the Host entry on a path-like bridge whose nearest manifest is dsh-mnemon', async () => {
+    const patch = readFileSync(join(root, 'cordis.patch.yml'), 'utf8')
+    expect(patch).toContain("name: './node_modules/@devos-dsh/dsh-mnemon/bridge/index.mjs'")
+
+    const bridgeManifest = JSON.parse(readFileSync(join(root, 'bridge/package.json'), 'utf8'))
+    expect(bridgeManifest.name).toBe('dsh-mnemon')
+    expect(bridgeManifest.dsh.client.platform).toBe('web')
+    expect(typeof bridgeManifest.exports['./client']).toBe('string')
+    const clientPath = resolve(join(root, 'bridge'), bridgeManifest.exports['./client'])
+    expect(clientPath).toBe(join(root, 'lib', 'client.js'))
+    expect(existsSync(clientPath)).toBe(true)
+    expect(clientPath.startsWith(join(root, 'bridge'))).toBe(false)
+
+    // Relative resolution against a profile directory baseUrl must land inside this package's bridge folder.
+    const simulatedProfileDir = 'C:/fake-dsh/profiles/desktop/'
+    const resolvedFile = fileURLToPath(new URL('./node_modules/@devos-dsh/dsh-mnemon/bridge/index.mjs', `file:///${simulatedProfileDir.replace(/^\//u, '')}`))
+    expect(resolvedFile.replace(/\\/gu, '/')).toBe('C:/fake-dsh/profiles/desktop/node_modules/@devos-dsh/dsh-mnemon/bridge/index.mjs')
+
+    // The bridge re-exports the fork host apply with Config and provide metadata.
+    const bridgeModule = await import(pathToFileURL(join(root, 'bridge/index.mjs')).href)
+    expect(typeof bridgeModule.apply).toBe('function')
+    expect(bridgeModule.provide).toEqual(['mnemonMemory'])
+  })
+
+  it('builds a self-contained client bundle registered as dsh-mnemon with no dsh-mnemon/client external', () => {
+    const bundle = readFileSync(join(root, 'lib/client.js'), 'utf8')
+    expect(/__ModuleLoader__\.load\(\{\s*id:\s*[`"']([^`"']+)[`"']/.exec(bundle.slice(0, 600))?.[1]).toBe('dsh-mnemon')
+    expect(bundle.includes('("dsh-mnemon/client")')).toBe(false)
+    expect(bundle.includes("('dsh-mnemon/client')")).toBe(false)
+    // All UI exports used by official Source clients via require("dsh-mnemon/client") must exist in the bundle factory.
+    const requireList = [...bundle.slice(0, 3000).matchAll(/\((?:"|')([^"')]+)(?:"|')\)/g)].map(m => m[1])
+    expect(requireList.filter(specifier => specifier.startsWith('dsh-mnemon'))).toEqual([])
+  })
+})

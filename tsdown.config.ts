@@ -5,7 +5,10 @@ import type { UserConfig, TsdownPlugin } from 'tsdown'
 import { transform } from 'lightningcss'
 import ts from 'typescript'
 
-const PLUGIN_ID = '@devos-dsh/dsh-mnemon'
+// Client graph row id comes from bridge/package.json ("dsh-mnemon"), so the browser factory
+// must register under the same id and inline src/client/extension-sdk.ts instead of importing
+// the official unscoped dsh-mnemon/client package from node_modules.
+const PLUGIN_ID = 'dsh-mnemon'
 const PROJECT_ROOT = dirname(fileURLToPath(import.meta.url))
 const CLIENT_EXTERNALS = [
   /^react(?:\/.*)?$/,
@@ -54,7 +57,10 @@ const client: UserConfig = {
     // taken from the pinned version's source through the tsconfig path of its public client entry.
     alwaysBundle: [/^dsh-mnemon-source-[^/]+\/presentation\//, /^dsh-mnemon-source-memory-spaces\/client$/,
       // Runtime settings share the Source's byte limits; DSH has no browser factory for its contracts entry.
-      /^dsh-mnemon-source-runtime\/contracts$/],
+      /^dsh-mnemon-source-runtime\/contracts$/,
+      // Inline the local client extension SDK (resolveId above maps it to src/client/extension-sdk.ts)
+      // so this bundle never externalizes to the unscoped dsh-mnemon/client factory.
+      /^dsh-mnemon\/client$/],
   },
   define: {
     'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV ?? 'production'),

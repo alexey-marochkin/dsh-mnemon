@@ -28,19 +28,26 @@ const details = [...new Set(localeAssets
   .map(asset => asset.dictionary.meta?.detail)
   .filter(detail => typeof detail === 'string' && detail.trim() !== ''))].sort()
 const executables = Object.values(manifest.bin ?? {})
-const required = [...executables, ...locales, ...details, 'package.json', 'cordis.patch.yml', 'lib/client.js', icon, ...Object.entries(manifest.exports)
+const bridgeFiles = ['bridge/package.json', 'bridge/index.mjs']
+const required = [...executables, ...locales, ...details, ...bridgeFiles, 'package.json', 'cordis.patch.yml', 'lib/client.js', icon, ...Object.entries(manifest.exports)
   .filter(([name]) => name !== './package.json' && name !== localeExport)
   .flatMap(([, value]) => [value.default.slice(2), value.types.slice(2)])]
 
 const allowedRootFiles = new Set(['package.json', 'cordis.patch.yml', 'LICENSE', 'README.md', 'README.en.md', 'README.zh-CN.md', 'SECURITY.md', 'THIRD_PARTY_NOTICES.md'])
 const missing = required.filter(path => !paths.includes(path))
-const unexpected = paths.filter(path => !allowedRootFiles.has(path) && path !== icon && !iconDirectoryReadmes.includes(path) && !executables.includes(path) && !locales.includes(path) && !details.includes(path) && !(/^lib\/.+\.(?:js|d\.ts)$/.test(path)))
+const unexpected = paths.filter(path => !allowedRootFiles.has(path) && !bridgeFiles.includes(path) && path !== icon && !iconDirectoryReadmes.includes(path) && !executables.includes(path) && !locales.includes(path) && !details.includes(path) && !(/^lib\/.+\.(?:js|d\.ts)$/.test(path)))
 const clientBundle = readFileSync(new URL('../lib/client.js', import.meta.url), 'utf8')
 const hostLeaks = [
   'require("node:', "require('node:", '#region src/host/version-updates.ts', '#region src/host/rpc.ts',
   'https://registry.npmjs.org', 'dsh-mnemon-update-backup-', 'unsupported Source assistance operation',
   'login/device/code', 'login/oauth/access_token', 'api.github.com', 'Ov23liq4i7n8UsylGRfb',
 ].filter(pattern => clientBundle.includes(pattern))
+if (clientBundle.includes('"dsh-mnemon/client"') || clientBundle.includes("'dsh-mnemon/client'") || clientBundle.includes('`dsh-mnemon/client`')) {
+  hostLeaks.push('dsh-mnemon/client (must be bundled inline, not required from node_modules)')
+}
+if (!/id:\s*[`"']dsh-mnemon[`"']/.test(clientBundle.slice(0, 600))) {
+  hostLeaks.push('client bundle must register __ModuleLoader__.load with id "dsh-mnemon"')
+}
 const readmeFiles = ['README.md', 'README.en.md', 'README.zh-CN.md']
 const relativeReadmeImages = readmeFiles.flatMap((path) => {
   const source = readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
